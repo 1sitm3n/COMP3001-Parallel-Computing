@@ -1,0 +1,41 @@
+COMP3001 - TASK A: PROFILING RESULTS
+=====================================
+
+System Information:
+- CPU: [Run 'lscpu | grep "Model name"' to get your CPU model]
+- OS: Ubuntu 24.04
+- Compiler: gcc 13.3.0
+- Optimization: -O3 (for timing), -O2 (for profiling)
+
+Table 1: Most Computationally Expensive Routines
+==================================================
+Function          % Time    Avg Time (s)    Description
+---------------------------------------------------------
+conv_2d           93.65%    0.236           Convolution operations
+cnn               5.56%     0.070           Main CNN function
+max_pooling       0.79%     0.003           Pooling operations
+FC                <0.1%     0.030           Fully connected (inlined with -O3)
+ReLU              <0.1%     0.001           Activation (inlined with -O3)
+create_load_*     <0.1%     <0.001          Memory allocation
+
+Table 2: Execution Time of Conv2D and FC Layers
+================================================
+Layer    Type     Dimensions                      Time (s)    % of Total
+--------------------------------------------------------------------------
+1        Conv2D   64×64×3 → 62×62×32             0.025185    2.21%
+4        Conv2D   31×31×32 → 29×29×64            0.135049    11.84%
+7        Conv2D   14×14×64 → 12×12×128           0.114546    10.04%
+9        Conv2D   12×12×128 → 10×10×256          0.340006    29.82%
+11       Conv2D   10×10×256 → 8×8×256            0.457962    40.16%
+15       FC       4096 → 1024                     0.059327    5.20%
+17       FC       1024 → 10                       0.000151    0.01%
+--------------------------------------------------------------------------
+Total Conv2D:                                     1.072747    94.17%
+Total FC:                                         0.059478    5.22%
+Total Model:                                      1.140629    100%
+
+Performance Analysis:
+- Conv2D layers consume 94.17% of execution time
+- Layers 9 and 11 are the bottlenecks (70% combined)
+- FC layers are relatively efficient (5.22%)
+- ReLU and pooling operations are negligible (<1%)

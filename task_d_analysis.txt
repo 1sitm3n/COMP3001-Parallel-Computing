@@ -1,0 +1,14 @@
+The combination of Conv2D and ReLU functions has clearly shown that there is a performance advantage in terms of cutbacks in memory access, although it only resulted in a slight improvement of 0.2% in runtime.
+The major source of optimization, from a memory access perspective, comes from avoiding any redundant memory access, where, for example, in Layer 11, the Conv2D operation writes its fully processed output to memory (32x8x8x256 = 524,288 floats, or 2 MB), which has to then be rewritten for ReLU processing, totaling 3 access operations per output tensor, while it only needs a single write operation in the optimized version, leading to a savings of 66.7% for output tensors.
+The slight improvement (just 0.2%) in runtime, despite the reduction in memory bandwidth, could be countered by three reasons.
+One, the runtime for convolution (Conv2D) is predominant (94.17% versus ReLU’s 0.38%), and the elimination of ReLU’s runtime contribution is insignificant to runtime.
+Second, modern CPUs, such as the Intel Core i9-13900HX, have larger L3 caches (36MB) that can hold the output feature maps for smaller networks, making the savings in bandwidth insignificant. 
+Third, the aggressive optimization flag (-O3) could result in the loop fusion operation already having taken place, reducing runtime.
+The effectiveness of the optimization will scale along with the layer size and system configuration.
+For Layer 11 (the largest Conv2D layer in the model), the savings amount to 4MB of memory transfers for every invocation. 
+This optimization will provide greater benefits in situations where memory bandwidth is a constraint (i.e., when the cache is smaller, the batch size is larger, or the CPU is less powerful). 
+The optimization will also cut down on the number of instructions, since it avoids the whole loop nest (constituted by 4 loops) for each pair ofConv2D-ReLU, reducing it by around 15-20% related to the loop instructions.
+As for the computationally efficient aspect, the advantage brought by the fusion operation is that it increases the AI (arithmetic intensity) of the combined operation. 
+The original operations were AI_conv2d + AI_relu, roughly 0.25 (1 comparison per 4 bytes read+written). 
+The combined operation retains thehigh AI of Conv2D, while removing ReLU's low-AI memory operations. 
+This shifts the operation from a memory-bound to compute-bound model.

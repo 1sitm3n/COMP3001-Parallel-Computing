@@ -1,0 +1,145 @@
+=== Run 1 ===
+
+=== Layer-by-Layer Timing Results ===
+Layer 1  - Conv2D (64x64x3 -> 62x62x32):   0.023590 seconds
+Layer 2  - ReLU:                            0.002105 seconds
+Layer 3  - MaxPool:                         0.001694 seconds
+Layer 4  - Conv2D (31x31x32 -> 29x29x64):  0.133612 seconds
+Layer 5  - ReLU:                            0.000861 seconds
+Layer 6  - MaxPool:                         0.000743 seconds
+Layer 7  - Conv2D (14x14x64 -> 12x12x128): 0.109790 seconds
+Layer 8  - ReLU:                            0.000234 seconds
+Layer 9  - Conv2D (12x12x128 -> 10x10x256):0.338073 seconds
+Layer 10 - ReLU:                            0.000409 seconds
+Layer 11 - Conv2D (10x10x256 -> 8x8x256):  0.459811 seconds
+Layer 12 - ReLU:                            0.000196 seconds
+Layer 13 - MaxPool:                         0.000313 seconds
+Layer 15 - FC (4096 -> 1024):              0.059525 seconds
+Layer 16 - ReLU:                            0.000014 seconds
+Layer 17 - FC (1024 -> 10):                0.000155 seconds
+
+=== Summary by Layer Type ===
+Total Conv2D time: 1.064876 seconds (94.14%)
+Total FC time:     0.059680 seconds (5.28%)
+Total ReLU time:   0.003819 seconds (0.34%)
+Total Pool time:   0.002749 seconds (0.24%)
+
+
+The model's latency is 1.132615 seconds
+
+=== Run 2 ===
+
+=== Layer-by-Layer Timing Results ===
+Layer 1  - Conv2D (64x64x3 -> 62x62x32):   0.022068 seconds
+Layer 2  - ReLU:                            0.001923 seconds
+Layer 3  - MaxPool:                         0.001587 seconds
+Layer 4  - Conv2D (31x31x32 -> 29x29x64):  0.135053 seconds
+Layer 5  - ReLU:                            0.001039 seconds
+Layer 6  - MaxPool:                         0.000870 seconds
+Layer 7  - Conv2D (14x14x64 -> 12x12x128): 0.114191 seconds
+Layer 8  - ReLU:                            0.000270 seconds
+Layer 9  - Conv2D (12x12x128 -> 10x10x256):0.349785 seconds
+Layer 10 - ReLU:                            0.000399 seconds
+Layer 11 - Conv2D (10x10x256 -> 8x8x256):  0.464492 seconds
+Layer 12 - ReLU:                            0.000222 seconds
+Layer 13 - MaxPool:                         0.000212 seconds
+Layer 15 - FC (4096 -> 1024):              0.056825 seconds
+Layer 16 - ReLU:                            0.000011 seconds
+Layer 17 - FC (1024 -> 10):                0.000129 seconds
+
+=== Summary by Layer Type ===
+Total Conv2D time: 1.085589 seconds (94.47%)
+Total FC time:     0.056954 seconds (4.96%)
+Total ReLU time:   0.003864 seconds (0.34%)
+Total Pool time:   0.002669 seconds (0.23%)
+
+
+The model's latency is 1.150469 seconds
+
+=== Run 3 ===
+
+=== Layer-by-Layer Timing Results ===
+Layer 1  - Conv2D (64x64x3 -> 62x62x32):   0.022223 seconds
+Layer 2  - ReLU:                            0.001923 seconds
+Layer 3  - MaxPool:                         0.001500 seconds
+Layer 4  - Conv2D (31x31x32 -> 29x29x64):  0.137949 seconds
+Layer 5  - ReLU:                            0.000898 seconds
+Layer 6  - MaxPool:                         0.000746 seconds
+Layer 7  - Conv2D (14x14x64 -> 12x12x128): 0.113813 seconds
+Layer 8  - ReLU:                            0.000258 seconds
+Layer 9  - Conv2D (12x12x128 -> 10x10x256):0.347153 seconds
+Layer 10 - ReLU:                            0.000368 seconds
+Layer 11 - Conv2D (10x10x256 -> 8x8x256):  0.457555 seconds
+Layer 12 - ReLU:                            0.000290 seconds
+Layer 13 - MaxPool:                         0.000279 seconds
+Layer 15 - FC (4096 -> 1024):              0.058666 seconds
+Layer 16 - ReLU:                            0.000023 seconds
+Layer 17 - FC (1024 -> 10):                0.000144 seconds
+
+=== Summary by Layer Type ===
+Total Conv2D time: 1.078694 seconds (94.31%)
+Total FC time:     0.058810 seconds (5.14%)
+Total ReLU time:   0.003760 seconds (0.33%)
+Total Pool time:   0.002525 seconds (0.22%)
+
+
+The model's latency is 1.145598 seconds
+
+=== Run 4 ===
+
+=== Layer-by-Layer Timing Results ===
+Layer 1  - Conv2D (64x64x3 -> 62x62x32):   0.026407 seconds
+Layer 2  - ReLU:                            0.002393 seconds
+Layer 3  - MaxPool:                         0.001737 seconds
+Layer 4  - Conv2D (31x31x32 -> 29x29x64):  0.139609 seconds
+Layer 5  - ReLU:                            0.001059 seconds
+Layer 6  - MaxPool:                         0.000817 seconds
+Layer 7  - Conv2D (14x14x64 -> 12x12x128): 0.116285 seconds
+Layer 8  - ReLU:                            0.000254 seconds
+Layer 9  - Conv2D (12x12x128 -> 10x10x256):0.351702 seconds
+Layer 10 - ReLU:                            0.000332 seconds
+Layer 11 - Conv2D (10x10x256 -> 8x8x256):  0.460783 seconds
+Layer 12 - ReLU:                            0.000193 seconds
+Layer 13 - MaxPool:                         0.000193 seconds
+Layer 15 - FC (4096 -> 1024):              0.058514 seconds
+Layer 16 - ReLU:                            0.000013 seconds
+Layer 17 - FC (1024 -> 10):                0.000127 seconds
+
+=== Summary by Layer Type ===
+Total Conv2D time: 1.094787 seconds (94.34%)
+Total FC time:     0.058641 seconds (5.05%)
+Total ReLU time:   0.004244 seconds (0.37%)
+Total Pool time:   0.002747 seconds (0.24%)
+
+
+The model's latency is 1.161907 seconds
+
+=== Run 5 ===
+
+=== Layer-by-Layer Timing Results ===
+Layer 1  - Conv2D (64x64x3 -> 62x62x32):   0.022878 seconds
+Layer 2  - ReLU:                            0.002326 seconds
+Layer 3  - MaxPool:                         0.001573 seconds
+Layer 4  - Conv2D (31x31x32 -> 29x29x64):  0.135611 seconds
+Layer 5  - ReLU:                            0.001012 seconds
+Layer 6  - MaxPool:                         0.000756 seconds
+Layer 7  - Conv2D (14x14x64 -> 12x12x128): 0.112056 seconds
+Layer 8  - ReLU:                            0.000260 seconds
+Layer 9  - Conv2D (12x12x128 -> 10x10x256):0.354868 seconds
+Layer 10 - ReLU:                            0.000311 seconds
+Layer 11 - Conv2D (10x10x256 -> 8x8x256):  0.452747 seconds
+Layer 12 - ReLU:                            0.000208 seconds
+Layer 13 - MaxPool:                         0.000204 seconds
+Layer 15 - FC (4096 -> 1024):              0.057051 seconds
+Layer 16 - ReLU:                            0.000011 seconds
+Layer 17 - FC (1024 -> 10):                0.000155 seconds
+
+=== Summary by Layer Type ===
+Total Conv2D time: 1.078161 seconds (94.41%)
+Total FC time:     0.057207 seconds (5.01%)
+Total ReLU time:   0.004128 seconds (0.36%)
+Total Pool time:   0.002532 seconds (0.22%)
+
+
+The model's latency is 1.143404 seconds
+
