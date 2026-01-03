@@ -1,7 +1,6 @@
 /*
  * COMP3001 Assessment 2 - Task A: OpenMP Optimisation
  * 
- * This implementation provides both the multi-threaded parallelisation and SIMD vectorisation using OpenMP pragmas for ALL routines in the CNN.
  * 
  * Required OpenMP clauses used checklist:
  *   - #pragma omp parallel
@@ -52,7 +51,7 @@ void* aligned_malloc(size_t size) {
 /* ============================================================================
  * CONV2D WITH OPENMP PARALLELISATION AND SIMD VECTORISATION
  * 
- * This function uses:
+ * Checklist:
  *   - #pragma omp parallel for: Multi-threading across batches and output channels
  *   - #pragma omp simd reduction: SIMD vectorisation of the innermost d-loop
  *   - private, shared, aligned clauses as required
@@ -139,7 +138,7 @@ void max_pooling(float **input, float **output,
     #pragma omp parallel shared(in_ptr, out_ptr)
     {
         /*
-         * Parallelise across batches and output spatial positions
+         * Parallelise across batches and output spatial positions.
          * collapse(3) for maximum parallelism
          */
         #pragma omp for collapse(3) schedule(static)
@@ -179,7 +178,7 @@ void max_pooling(float **input, float **output,
 /* ============================================================================
  * RELU WITH OPENMP PARALLELISATION AND SIMD VECTORISATION
  * 
- * This is an element-wise operation, perfect for combined parallel + SIMD
+ * This is an element-wise operation, perfect for combined parallel & SIMD.
  * ============================================================================ */
 void ReLU(float **input, float **output,
           int batch_size, int height, int width, int channels) {
@@ -215,8 +214,8 @@ void FC(float **input, float **weights, float **bias, float **output,
     #pragma omp parallel shared(in_ptr, w_ptr, b_ptr, out_ptr)
     {
         /*
-         * Parallelise across batches and output neurons
-         * Each output neuron computation is independent
+         * Parallelises across batches and output neurons.
+         * Each output neuron computation is independent.
          */
         #pragma omp for collapse(2) schedule(dynamic)
         for (int b = 0; b < batch_size; b++) {
@@ -225,7 +224,7 @@ void FC(float **input, float **weights, float **bias, float **output,
                 float sum = 0.0f;
                 
                 /*
-                 * SIMD vectorisation of the dot product with reduction
+                 * SIMD vectorisation of the dot product with reduction.
                  */
                 #pragma omp simd reduction(+:sum) aligned(in_ptr, w_ptr: 64)
                 for (int j = 0; j < input_dim; j++) {
@@ -393,7 +392,7 @@ void cnn(unsigned int batch_size) {
 }
 
 /* ============================================================================
- * VERIFICATION FUNCTION - Compare with baseline
+ * VERIFICATION FUNCTION - Compares with baseline
  * ============================================================================ */
 void verify_conv2d(unsigned int B, unsigned int Yin, unsigned int Xin, unsigned int D,
                    unsigned int MaskY, unsigned int MaskX, unsigned int M) {
@@ -401,7 +400,7 @@ void verify_conv2d(unsigned int B, unsigned int Yin, unsigned int Xin, unsigned 
     unsigned int Y = Yin - MaskY + 1;
     unsigned int X = Xin - MaskX + 1;
     
-    // Allocate test arrays
+    // Allocates test arrays
     float *test_in, *test_filter, *test_bias, *test_out, *ref_out;
     unsigned long long in_size = (unsigned long long)B * Yin * Xin * D;
     unsigned long long out_size = (unsigned long long)B * Y * X * M;
@@ -413,14 +412,14 @@ void verify_conv2d(unsigned int B, unsigned int Yin, unsigned int Xin, unsigned 
     test_out = (float*)aligned_malloc(out_size * sizeof(float));
     ref_out = (float*)aligned_malloc(out_size * sizeof(float));
     
-    // Initialise with random data
+    // Initialises with random data
     for (unsigned long long i = 0; i < in_size; i++) test_in[i] = (float)(i % 100) * 0.01f;
     for (unsigned int i = 0; i < filter_size; i++) test_filter[i] = (float)(i % 50) * 0.02f;
     for (unsigned int i = 0; i < M; i++) test_bias[i] = (float)(i % 10) * 0.1f;
     memset(test_out, 0, out_size * sizeof(float));
     memset(ref_out, 0, out_size * sizeof(float));
     
-    // Compute reference (scalar)
+    // Computes the  reference (scalar)
     for (unsigned int b = 0; b < B; b++) {
         for (unsigned int m = 0; m < M; m++) {
             for (unsigned int y = 0; y < Y; y++) {
@@ -445,10 +444,10 @@ void verify_conv2d(unsigned int B, unsigned int Yin, unsigned int Xin, unsigned 
         }
     }
     
-    // Compute optimised
+    // Computes optimised
     conv_2d(&test_in, &test_filter, &test_bias, &test_out, B, Yin, Xin, D, 1, 1, MaskY, MaskX, M);
     
-    // Compare
+    // Compares
     float max_diff = 0.0f;
     for (unsigned long long i = 0; i < out_size; i++) {
         float diff = fabsf(test_out[i] - ref_out[i]);

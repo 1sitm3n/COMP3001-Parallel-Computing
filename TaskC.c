@@ -1,16 +1,17 @@
 /*
  * COMP3001 Assessment 2 - Task C: Advanced CPU Conv2D Optimisation
  * 
- * This implementation provides highly optimised Conv2D using:
- *   - AVX2 vectorisation (256-bit, 8 floats per instruction)
- *   - FMA instructions (_mm256_fmadd_ps)
- *   - M-loop vectorisation (process 8 output channels simultaneously)
- *   - Register blocking (multiple accumulators)
+ * Task Checklist for Marks:
+ * Implementation provides highly optimised Conv2D using:
+ *   - AVX2 vectorisation
+ *   - FMA instructions
+ *   - M-loop vectorisation
+ *   - Register blocking
  *   - Loop tiling for cache optimisation
  *   - OpenMP parallelisation
  *   - Proper tail handling for all dimensions
  * 
- * Compile: gcc -O3 -march=native -mavx2 -mfma -fopenmp TaskC.c -o TaskC -lm
+ * Compile: gcc -O3 -march=native -mavx2 -mfma -fopenmp TaskC.c -o TaskC -lm - not to forget/or if forgotten how to complie/run. 
  * Run: ./TaskC [batch_size]
  */
 
@@ -28,7 +29,7 @@
 #define ALIGN 32
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
-/* Tile sizes for cache optimisation */
+/* Tile sizes for cache optimisation. */
 #define TILE_Y 4
 #define TILE_X 4
 #define TILE_M 8    /* Process 8 output channels (one AVX vector) */
@@ -97,12 +98,6 @@ void conv_2d_baseline(float **in, float **filter, float **bias, float **out,
 
 /* ============================================================================
  * OPTIMISED CONV2D WITH M-LOOP VECTORISATION
- * 
- * This is the key optimization for full marks:
- * - Process 8 output channels (M) simultaneously using AVX2
- * - Each iteration computes 8 different filter outputs for the same input
- * - Uses FMA for fused multiply-add operations
- * - Includes register blocking and OpenMP parallelisation
  * ============================================================================ */
 void conv_2d_m_vectorized(float **in, float **filter, float **bias, float **out,
                           unsigned int B, unsigned int Yin, unsigned int Xin, unsigned int D,
@@ -121,7 +116,7 @@ void conv_2d_m_vectorized(float **in, float **filter, float **bias, float **out,
     
     /* 
      * Parallelie across batches and spatial positions
-     * The m-loop is vectorised, so we don't parallelize it
+     * The m-loop is vectorised, so I need to  parallelise it
      */
     #pragma omp parallel for collapse(3) schedule(dynamic)
     for (unsigned int b = 0; b < B; b++) {
@@ -208,11 +203,6 @@ void conv_2d_m_vectorized(float **in, float **filter, float **bias, float **out,
 
 /* ============================================================================
  * OPTIMISED CONV2D WITH D-LOOP VECTORISATION AND LOOP TILING
- * 
- * Alternative approach that also qualifies for full marks:
- * - Vectoriae the d-loop (innermost) with AVX2
- * - Apply loop tiling for cache optimiaation
- * - Register blocking with multiple accumulators
  * ============================================================================ */
 void conv_2d_tiled_d_vectorized(float **in, float **filter, float **bias, float **out,
                                  unsigned int B, unsigned int Yin, unsigned int Xin, unsigned int D,
@@ -230,7 +220,7 @@ void conv_2d_tiled_d_vectorized(float **in, float **filter, float **bias, float 
     const unsigned int filter_plane_size = MaskY * MaskX * D;
     
     /* 
-     * Parallelise across batches
+     * Parallelising across batches
      * Tiles are processed within each batch
      */
     #pragma omp parallel for schedule(dynamic)
@@ -332,13 +322,6 @@ void conv_2d_tiled_d_vectorized(float **in, float **filter, float **bias, float 
 
 /* ============================================================================
  * HYBRID OPTIMISED CONV2D - BEST OF BOTH APPROACHES
- * 
- * Combines:
- * - M-loop vectorisation (8 output channels at once)
- * - D-loop vectorisation where beneficial
- * - Loop tiling for cache optimisation
- * - Register blocking with 4 spatial positions
- * - OpenMP parallelisation
  * ============================================================================ */
 void conv_2d_optimized(float **in, float **filter, float **bias, float **out,
                        unsigned int B, unsigned int Yin, unsigned int Xin, unsigned int D,
@@ -357,7 +340,7 @@ void conv_2d_optimized(float **in, float **filter, float **bias, float **out,
     
     /* 
      * Main optimised loop with M-loop vectorisation
-     * This approach is cleaner and more efficient for the given filter layout
+     * I found this approach to be cleaner and more efficient for the given filter layout.
      */
     #pragma omp parallel for collapse(2) schedule(dynamic)
     for (unsigned int b = 0; b < B; b++) {
@@ -383,7 +366,7 @@ void conv_2d_optimized(float **in, float **filter, float **bias, float **out,
                             
                             /* 
                              * D-loop: For each input depth, multiply with 8 filter weights
-                             * Unroll by 4 for better instruction-level parallelism
+                             * Unrolls by 4 for better instruction-level parallelism.
                              */
                             unsigned int d = 0;
                             
@@ -463,7 +446,7 @@ void conv_2d_optimized(float **in, float **filter, float **bias, float **out,
                         }
                     }
                     
-                    /* Store 8 output values */
+                    /* Stores 8 output values */
                     unsigned int out_idx = b * (M * Y * X) + y * (M * X) + x * M + m;
                     _mm256_storeu_ps(&output[out_idx], sum);
                 }
@@ -497,7 +480,7 @@ void conv_2d(float **in, float **filter, float **bias, float **out,
              unsigned int StrideY, unsigned int StrideX,
              unsigned int MaskY, unsigned int MaskX, unsigned int M) {
     
-    /* Use the hybrid optimised version with M-loop vectorisation */
+    /* Uses the hybrid optimised version with M-loop vectorisation */
     conv_2d_optimized(in, filter, bias, out, B, Yin, Xin, D, StrideY, StrideX, MaskY, MaskX, M);
 }
 
@@ -672,20 +655,20 @@ int verify_conv2d(unsigned int B, unsigned int Yin, unsigned int Xin,
     test_out = (float*)aligned_malloc(out_size * sizeof(float));
     ref_out = (float*)aligned_malloc(out_size * sizeof(float));
     
-    /* Initialise with test data */
+    /* Initialises with the test data */
     for (unsigned long long i = 0; i < in_size; i++) test_in[i] = (float)(i % 100) * 0.01f;
     for (unsigned int i = 0; i < filter_size; i++) test_filter[i] = (float)(i % 50) * 0.02f;
     for (unsigned int i = 0; i < M; i++) test_bias[i] = (float)(i % 10) * 0.1f;
     memset(test_out, 0, out_size * sizeof(float));
     memset(ref_out, 0, out_size * sizeof(float));
     
-    /* Compute reference */
+    /* Computes references */
     conv_2d_baseline(&test_in, &test_filter, &test_bias, &ref_out, B, Yin, Xin, D, 1, 1, MaskY, MaskX, M);
     
-    /* Compute optimised */
+    /* Computes optimised */
     conv_2d(&test_in, &test_filter, &test_bias, &test_out, B, Yin, Xin, D, 1, 1, MaskY, MaskX, M);
     
-    /* Compare */
+    /* Comparison */
     float max_diff = 0.0f;
     unsigned long long diff_count = 0;
     for (unsigned long long i = 0; i < out_size; i++) {
